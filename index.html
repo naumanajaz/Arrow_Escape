@@ -363,7 +363,8 @@
 
     #adsterra-banner-320x50 {
       width: 320px;
-      height: 50px;
+      min-height: 50px;
+      margin: 0 auto;
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -972,18 +973,7 @@
 
     <!-- ADSTERRA FIXED 320x50 BANNER SLOT -->
     <footer class="adsterra-banner-wrap">
-      <div id="adsterra-banner-320x50" role="region" aria-label="Advertisement">
-        <script>
-          atOptions = {
-            'key' : 'e234011b5b2cf079ac0d18a8458a6e90',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bauval.org/22/e234011b5b2cf079ac0d18a8458a6e90"></script>
-      </div>
+      <div id="adsterra-banner-320x50" role="region" aria-label="Advertisement"></div>
     </footer>
   </div>
 
@@ -3068,11 +3058,31 @@
       }
       window.addEventListener('resize', resizeCanvas);
 
+      function loadAdsterraBanner() {
+        const container = document.getElementById('adsterra-banner-320x50');
+        if (!container) return;
+
+        window.atOptions = {
+          key: 'e234011b5b2cf079ac0d18a8458a6e90',
+          format: 'iframe',
+          height: 50,
+          width: 320,
+          params: {}
+        };
+
+        const bannerScript = document.createElement('script');
+        bannerScript.type = 'text/javascript';
+        bannerScript.setAttribute('data-cfasync', 'false');
+        bannerScript.src = 'https://bauval.org/22/e234011b5b2cf079ac0d18a8458a6e90';
+        container.appendChild(bannerScript);
+      }
+
       // =========================================================================
       // BOOTSTRAP
       // =========================================================================
       loadProgress();
       startLevel(state.currentLevel);
+      loadAdsterraBanner();
       requestAnimationFrame(animationLoop);
     })();
   </script>
