@@ -1093,21 +1093,6 @@
       // =========================================================================
       // ADSTERRA & DIHARI APP INTEGRATION HOOKS
       // =========================================================================
-      const ADSTERRA_DIRECT_LINK_URL = 'https://asiafilm.org/4/637d9dff20d5e6a1b84a02e8d62ad09f';
-
-      function openAdsterraSmartlink() {
-        if (!ADSTERRA_DIRECT_LINK_URL) return;
-        try {
-          const win = window.open(ADSTERRA_DIRECT_LINK_URL, '_blank', 'noopener,noreferrer');
-          if (!win) {
-            const beacon = document.createElement('a');
-            beacon.href = ADSTERRA_DIRECT_LINK_URL;
-            beacon.target = '_blank';
-            beacon.rel = 'noopener noreferrer';
-            beacon.click();
-          }
-        } catch (e) {}
-      }
 
       /**
        * Notifies parent WebView (Dihari App) when a level is completed.
@@ -1128,15 +1113,15 @@
       window.notifyDihariApp = notifyDihariApp;
 
       /**
-       * Triggers an Adsterra Interstitial (Direct Link / Popunder) every 2 completed levels,
+       * Triggers an Adsterra Interstitial (Smartlink) every 2 completed levels,
        * displaying a smooth 3-second "Loading Next Challenge..." overlay before transitioning.
        */
       function triggerAdsterraInterstitial(onComplete) {
         if (state.adPending) return;
         state.adPending = true;
 
-        // Open live Adsterra Smartlink on interstitial transition
-        openAdsterraSmartlink();
+        // Open live Adsterra Smartlink in a new tab every 2 completed levels
+        window.open('https://asiafilm.org/4/637d9dff20d5e6a1b84a02e8d62ad09f', '_blank', 'noopener,noreferrer');
 
         // Notify parent WebView if applicable
         try {
@@ -1178,15 +1163,19 @@
       window.triggerAdsterraInterstitial = triggerAdsterraInterstitial;
 
       /**
-       * Triggers an Adsterra Rewarded / Smartlink flow and grants the reward.
+       * Triggers an Adsterra Rewarded Smartlink flow and grants the reward.
        * @param {'refill_hearts' | 'add_hints'} rewardType
        */
       function triggerAdsterraRewarded(rewardType) {
         if (state.adPending) return;
         state.adPending = true;
 
-        // Open live Adsterra Smartlink synchronously on user tap
-        openAdsterraSmartlink();
+        // Open live Adsterra Smartlink in a new tab for the specific reward action
+        if (rewardType === 'refill_hearts') {
+          window.open('https://asiafilm.org/4/637d9dff20d5e6a1b84a02e8d62ad09f', '_blank', 'noopener,noreferrer');
+        } else if (rewardType === 'add_hints') {
+          window.open('https://asiafilm.org/4/637d9dff20d5e6a1b84a02e8d62ad09f', '_blank', 'noopener,noreferrer');
+        }
 
         const adModal = document.getElementById('modal-ad-loading');
         const adDesc = document.getElementById('ad-loading-desc');
